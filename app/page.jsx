@@ -7,6 +7,7 @@ import AutonomySelector from "@/components/AutonomySelector";
 import ResultCard from "@/components/ResultCard";
 import DownloadButton from "@/components/DownloadButton";
 import { ARCHETYPES } from "@/lib/archetypes";
+import { MAX_NAME } from "@/lib/entries";
 import { SEEDS } from "@/lib/seeds";
 
 const Chart3D = dynamic(() => import("@/components/Chart3D"), { ssr: false });
@@ -80,6 +81,7 @@ export default function Home() {
           <input
             id="productName"
             type="text"
+            maxLength={MAX_NAME}
             value={productName}
             onChange={(e) => setProductName(e.target.value)}
             placeholder="e.g. My AI Product"
