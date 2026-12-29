@@ -5,8 +5,8 @@ export default function ResultCard({ archetype, stackDepth, surfaceCoverage, aut
 
   if (!archetype) {
     return (
-      <div className="rounded-lg border border-[#E24B4A]/40 bg-[#E24B4A]/10 p-5">
-        <p className="text-[#E24B4A] font-medium">— configuration invalid —</p>
+      <div className="rounded-lg border border-hairline bg-panel p-5">
+        <p className="text-sm text-smoke leading-relaxed">No archetype matches these layers yet. Choose every layer that is AI-Native in your product.</p>
       </div>
     );
   }

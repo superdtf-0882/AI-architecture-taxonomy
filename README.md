@@ -36,7 +36,7 @@ Or connect the GitHub repo in the Vercel dashboard for auto-deploy on push to `m
 - `surfaceCoverage = feature + ui` (0–2)
 - `binaryKey = "${dev}${arch}${engine}${feature}${ui}"` → looked up in `lib/archetypes.js`'s `ARCHETYPES` map
 
-Not every binary combination has a defined archetype (e.g. `dev` alone, with nothing else active) — in that case the UI shows "— configuration invalid —" rather than guessing.
+Not every binary combination has a defined archetype (e.g. `dev` alone, with nothing else active) — in that case the page says "No archetype matches these layers yet. Choose every layer that is AI-Native in your product." rather than guessing.
 
 ## Data files
 
