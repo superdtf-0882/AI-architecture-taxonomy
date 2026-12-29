@@ -57,6 +57,10 @@ ok(/\{archetype && productName\.trim\(\) === "" && \(\s*<p[^>]*>Add a product na
   "beside the greyed button, one line says to add a name, only while an archetype is found and the name is empty");
 ok(/const hasScoredEntry = productName\.trim\(\)\.length > 0 && !!archetype;/.test(page) && /<DownloadButton\b[^>]*\sdisabled=\{!hasScoredEntry\}/.test(page) && /<button\b[^>]*\sdisabled=\{disabled\}/.test(read("components/DownloadButton.jsx")),
   "the button is off until there is a name and an archetype");
+const card = read("components/ResultCard.jsx");
+const none = (card.match(/if \(!archetype\) \{([\s\S]*?)\n  \}/) || [])[1] || "";
+ok(none.replace(/\s+/g, " ").includes(">No archetype matches these layers yet. Choose every layer that is AI-Native in your product.</p>") && /border-hairline bg-panel/.test(none) && !/#E24B4A|\bred\b/i.test(none) && ![card, read("README.md")].some((t) => /configuration invalid/i.test(t)),
+  "where no archetype matches, the ordinary panel says what to do, in the approved words, and nothing is called invalid");
 ok(/maxLength=\{80\}|maxLength=\{MAX_NAME\}/.test(page), "the product name still stops at a set length");
 const { ARCHETYPES } = await import("../lib/archetypes.js");
 const names = new Set(Object.values(ARCHETYPES).map((a) => a.name));
