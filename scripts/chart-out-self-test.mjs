@@ -53,6 +53,8 @@ ok(text.includes("Identify which of nine AI system archetypes describes your pro
 ok(/>AI Architecture Taxonomy<\/h1>/.test(page), "the page's title stays");
 ok(/<ResultCard\b/.test(page) && /archetype\.name/.test(read("components/ResultCard.jsx")) && /archetype\.desc/.test(read("components/ResultCard.jsx")), "the page still names a visitor's archetype and describes it");
 ok(/<DownloadButton\b/.test(page) && /Download scoring card/.test(read("components/DownloadButton.jsx")), "the page still offers the scoring card");
+ok(/\{productName\.trim\(\) === "" && \(\s*<p[^>]*>Add a product name to download your card\.<\/p>\s*\)\}/.test(page) && text.split("Add a product name to download your card.").length === 2,
+  "beside the greyed button, one line says to add a name, only while the name is empty");
 ok(/maxLength=\{80\}|maxLength=\{MAX_NAME\}/.test(page), "the product name still stops at a set length");
 const { ARCHETYPES } = await import("../lib/archetypes.js");
 const names = new Set(Object.values(ARCHETYPES).map((a) => a.name));
