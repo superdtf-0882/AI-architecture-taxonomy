@@ -79,7 +79,7 @@ export default function Home() {
             scores={{ stackDepth, surfaceCoverage }}
             disabled={!hasScoredEntry}
           />
-          {productName.trim() === "" && (
+          {archetype && productName.trim() === "" && (
             <p className="text-sm text-dim">Add a product name to download your card.</p>
           )}
         </section>
