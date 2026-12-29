@@ -70,7 +70,7 @@ export default function Home() {
           />
         </section>
 
-        <section>
+        <section className="flex flex-wrap items-center gap-3">
           <DownloadButton
             productName={productName}
             layers={layers}
@@ -79,6 +79,9 @@ export default function Home() {
             scores={{ stackDepth, surfaceCoverage }}
             disabled={!hasScoredEntry}
           />
+          {productName.trim() === "" && (
+            <p className="text-sm text-dim">Add a product name to download your card.</p>
+          )}
         </section>
       </div>
 
