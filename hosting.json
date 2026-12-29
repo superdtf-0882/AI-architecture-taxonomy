@@ -3,6 +3,6 @@
   "rootDirectory": ".",
   "nodeVersion": "24.x",
   "domains": ["aisdlc.davidfacer.com"],
-  "environmentNames": ["REDIS_URL"],
+  "environmentNames": [],
   "notShown": ["the production branch", "the linked repository", "the login in front of previews"]
 }

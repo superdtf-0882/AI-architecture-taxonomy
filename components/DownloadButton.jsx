@@ -61,7 +61,7 @@ an Excel or Google Sheets version of this scoring card:
 `;
 }
 
-export default function DownloadButton({ productName, layers, autonomy, archetype, scores }) {
+export default function DownloadButton({ productName, layers, autonomy, archetype, scores, disabled }) {
   function handleDownload() {
     const markdown = buildMarkdown({ productName, layers, autonomy, archetype, scores });
     const blob = new Blob([markdown], { type: "text/markdown" });
@@ -78,7 +78,8 @@ export default function DownloadButton({ productName, layers, autonomy, archetyp
     <button
       type="button"
       onClick={handleDownload}
-      className="px-4 py-2 rounded-md text-sm font-medium border border-hairline bg-panel text-smoke hover:border-brass hover:text-brass transition-colors"
+      disabled={disabled}
+      className="px-4 py-2 rounded-md text-sm font-medium border border-hairline bg-panel text-smoke enabled:hover:border-brass enabled:hover:text-brass disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
     >
       Download scoring card
     </button>
